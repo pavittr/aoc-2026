@@ -9,15 +9,14 @@ import (
 )
 
 func main() {
-	testlist := utils.ReadList("day1." + os.Args[1])
+	fileData := utils.ReadFile("day1." + os.Args[1])
 
-	items := utils.MakeIntBucketList(testlist)
+	items := utils.MakeIntBucketList(fileData)
 
 	if len(os.Args) > 2 && strings.HasPrefix("r", strings.ToLower(os.Args[2])) {
 		sort.Sort(sort.Reverse(items))
 	} else {
 		sort.Sort(items)
-
 	}
 
 	fmt.Println(items)
